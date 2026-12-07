@@ -48,7 +48,6 @@ struct RootView: View {
                             onDismiss: { prompts.dismissUndo() })
                     }
                 }
-                .animation(Motion.resolved(Motion.standard, reduceMotion: reduceMotion), value: window.route)
                 .animation(Motion.resolved(Motion.toast, reduceMotion: reduceMotion), value: prompts.undoOffer != nil)
         }
         .preferredColorScheme(.dark)

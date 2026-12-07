@@ -23,7 +23,6 @@ struct SidebarProfileRow: View {
                 Image(systemName: symbolName)
                     .foregroundStyle(Color.studioBlurple)
                     .frame(width: 16)
-                    .scaleEffect(isHovering ? 1.15 : 1.0)
                 Text(profile.displayName)
                     .lineLimit(1)
 
@@ -35,7 +34,6 @@ struct SidebarProfileRow: View {
                         .foregroundStyle(.green)
                         .help("Running")
                         .accessibilityHidden(true)
-                        .transition(.scale.combined(with: .opacity))
                 }
             }
             .padding(.vertical, 2)
@@ -44,7 +42,6 @@ struct SidebarProfileRow: View {
                 RoundedRectangle(cornerRadius: Radius.small)
                     .fill(Color.white.opacity(isHovering ? 0.06 : 0))
             )
-            .offset(x: isHovering ? 2 : 0)
             .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isHovering)
             .onHover { hovering in isHovering = hovering }
             .accessibilityElement(children: .ignore)

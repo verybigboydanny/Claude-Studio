@@ -95,14 +95,12 @@ private struct SidebarLibraryRow: View {
             Image(systemName: systemImage)
                 .foregroundStyle(Color.studioBlurple)
                 .frame(width: 16)
-                .scaleEffect(isHovering ? 1.15 : 1.0)
             Text(title)
             Spacer()
             if let badgeCount {
                 Text(badgeCount, format: .number)
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
             }
         }
         .padding(.vertical, 2)
@@ -111,7 +109,6 @@ private struct SidebarLibraryRow: View {
             RoundedRectangle(cornerRadius: Radius.small)
                 .fill(Color.white.opacity(isHovering ? 0.06 : 0))
         )
-        .offset(x: isHovering ? 2 : 0)
         .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isHovering)
         .onHover { hovering in isHovering = hovering }
     }

@@ -315,9 +315,8 @@ private struct ProfileGalleryCard: View {
         .floatingSurface(enabled: useLiquidGlass)
         .overlay(
             RoundedRectangle(cornerRadius: Radius.medium)
-                .strokeBorder(isSelected ? Color.accentColor : (isHovering ? Color.white.opacity(0.18) : Color.clear), lineWidth: 1.5)
+                .strokeBorder(isSelected ? Color.studioBlurple : (isHovering ? Color.white.opacity(0.22) : Color.clear), lineWidth: 1.5)
         )
-        .scaleEffect(isHovering ? 1.01 : 1.0)
         .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isHovering)
         .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isSelected)
         .onHover { hovering in

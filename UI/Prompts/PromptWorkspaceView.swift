@@ -75,7 +75,7 @@ struct PromptWorkspaceView: View {
                         skillInitialSelection = window.selectedPromptID.map { [$0] } ?? []
                         showExportSkillSheet = true
                     })
-                .frame(minWidth: 240, idealWidth: 280, maxWidth: 380)
+                .frame(minWidth: 200, idealWidth: 230, maxWidth: 320, maxHeight: .infinity)
 
                 if let selectedID = window.selectedPromptID,
                    let selected = content.prompts.first(where: { $0.id == selectedID }) {
@@ -88,12 +88,13 @@ struct PromptWorkspaceView: View {
                             skillInitialSelection = [prompt.id]
                             showExportSkillSheet = true
                         })
-                    .frame(minWidth: 360)
+                    .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     ContentUnavailableView("Select a Prompt", systemImage: "text.page")
-                        .frame(minWidth: 360, maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 

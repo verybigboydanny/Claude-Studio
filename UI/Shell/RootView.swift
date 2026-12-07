@@ -12,6 +12,7 @@ struct RootView: View {
     let prompts: PromptsModel
     let skills: SkillsModel
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var window: WindowState
     @State private var profileCommands: ProfileCommandContext
     @State private var promptCommands: PromptCommandContext
@@ -47,7 +48,8 @@ struct RootView: View {
                             onDismiss: { prompts.dismissUndo() })
                     }
                 }
-                .animation(Motion.standard, value: prompts.undoOffer != nil)
+                .animation(Motion.resolved(Motion.standard, reduceMotion: reduceMotion), value: window.route)
+                .animation(Motion.resolved(Motion.toast, reduceMotion: reduceMotion), value: prompts.undoOffer != nil)
         }
         .preferredColorScheme(.dark)
         .tint(Color(red: 0.43, green: 0.33, blue: 0.96))

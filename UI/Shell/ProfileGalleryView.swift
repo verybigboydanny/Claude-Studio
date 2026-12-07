@@ -4,6 +4,7 @@ import SwiftUI
 /// live resource graphs, clickable icon customisation, selectable multi-profile Open/Quit with
 /// Select All, and New/Import profile controls.
 struct ProfileGalleryView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(ProfilesModel.self) private var profiles
     @Environment(SkillsModel.self) private var skills
     @Bindable var window: WindowState
@@ -85,6 +86,9 @@ struct ProfileGalleryView: View {
                 }
             }
             .padding(Spacing.l)
+            .animation(Motion.resolved(Motion.standard, reduceMotion: reduceMotion), value: profiles.profiles.map(\.id))
+            .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: runningCount)
+            .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: useLiquidGlass)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationTitle("Profiles Gallery")
@@ -192,7 +196,9 @@ private struct ProfileGalleryCard: View {
     let onQuit: () -> Void
     let onSelect: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showIconPopover = false
+    @State private var isHovering = false
 
     private var isRunning: Bool { profile.details.isRunning == true }
 
@@ -309,7 +315,13 @@ private struct ProfileGalleryCard: View {
         .floatingSurface(enabled: useLiquidGlass)
         .overlay(
             RoundedRectangle(cornerRadius: Radius.medium)
-                .strokeBorder(isSelected ? Color.accentColor : Color.clear, lineWidth: 1.5)
+                .strokeBorder(isSelected ? Color.accentColor : (isHovering ? Color.white.opacity(0.18) : Color.clear), lineWidth: 1.5)
         )
+        .scaleEffect(isHovering ? 1.01 : 1.0)
+        .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isHovering)
+        .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isSelected)
+        .onHover { hovering in
+            isHovering = hovering
+        }
     }
 }

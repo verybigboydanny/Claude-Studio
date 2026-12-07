@@ -9,6 +9,7 @@ struct ProfileDetailView: View {
     let actions: ProfileActions
     @Bindable var window: WindowState
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(ProfilesModel.self) private var profiles
     @Environment(PromptsModel.self) private var prompts
     @Environment(SkillsModel.self) private var skills
@@ -32,6 +33,7 @@ struct ProfileDetailView: View {
             }
         }
         .navigationTitle(profile.displayName)
+        .animation(Motion.resolved(Motion.standard, reduceMotion: reduceMotion), value: window.profileTab)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Picker("Tab", selection: $window.profileTab) {

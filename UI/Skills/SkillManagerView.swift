@@ -7,6 +7,7 @@ struct SkillManagerView: View {
     let skillsModel: SkillsModel
     let profilesModel: ProfilesModel
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selectedSkillID: SkillID?
     @State private var searchText = ""
     @State private var showNewSkillSheet = false
@@ -56,7 +57,7 @@ struct SkillManagerView: View {
     private var loadedView: some View {
         HSplitView {
             listPane
-                .frame(minWidth: 240, idealWidth: 280, maxWidth: 380, maxHeight: .infinity)
+                .frame(minWidth: 200, idealWidth: 230, maxWidth: 320, maxHeight: .infinity)
 
             if let selectedID = selectedSkillID,
                let skill = skillsModel.skill(for: selectedID) {
@@ -64,17 +65,45 @@ struct SkillManagerView: View {
                     skill: skill,
                     skillsModel: skillsModel,
                     profilesModel: profilesModel)
-                .frame(minWidth: 380, maxWidth: .infinity, maxHeight: .infinity)
+                .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                .transition(.opacity)
             } else {
                 ContentUnavailableView("Select a Skill", systemImage: "sparkles")
-                    .frame(minWidth: 380, maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                    .transition(.opacity)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .animation(Motion.resolved(Motion.standard, reduceMotion: reduceMotion), value: selectedSkillID)
     }
 
     private var listPane: some View {
-        Group {
+        VStack(spacing: 0) {
+            HStack(spacing: Spacing.s) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(.secondary)
+                    .font(.caption)
+                TextField("Search skills", text: $searchText)
+                    .textFieldStyle(.plain)
+                    .font(.subheadline)
+                if !searchText.isEmpty {
+                    Button {
+                        searchText = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(.secondary)
+                            .font(.caption)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, Spacing.s)
+            .padding(.vertical, 6)
+            .background(Color.white.opacity(0.06), in: .rect(cornerRadius: Radius.small))
+            .padding(Spacing.s)
+
+            Divider()
+
             if skillsModel.skills.isEmpty {
                 EmptyStateView(
                     title: "No Skills Yet",
@@ -84,6 +113,7 @@ struct SkillManagerView: View {
                     action: { showNewSkillSheet = true })
             } else if filteredSkills.isEmpty {
                 ContentUnavailableView.search(text: searchText)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List(filteredSkills, selection: $selectedSkillID) { skill in
                     VStack(alignment: .leading, spacing: 2) {
@@ -96,6 +126,7 @@ struct SkillManagerView: View {
                                 Text(skill.profileIDs.count, format: .number)
                                     .font(.caption.monospacedDigit())
                                     .foregroundStyle(.secondary)
+                                    .contentTransition(.numericText())
                             }
                         }
                         Text(skill.description)
@@ -113,9 +144,9 @@ struct SkillManagerView: View {
                     }
                 }
                 .listStyle(.inset)
+                .animation(Motion.resolved(Motion.standard, reduceMotion: reduceMotion), value: filteredSkills.map(\.id))
             }
         }
-        .searchable(text: $searchText, placement: .toolbar, prompt: "Search skills")
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button("Import Skill…", systemImage: "square.and.arrow.down") {

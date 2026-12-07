@@ -89,7 +89,8 @@ struct SidebarView: View {
             }
         }
         .listStyle(.sidebar)
-        .navigationSplitViewColumnWidth(min: 220, ideal: 250, max: 320)
+        .frame(minWidth: 200)
+        .navigationSplitViewColumnWidth(min: 210, ideal: 230, max: 280)
         .sheet(isPresented: $showNewProfileSheet) {
             NewProfileSheet(profiles: profiles) { created in
                 window.route = .profile(created.id)

@@ -23,7 +23,32 @@ struct PromptListPane: View {
     }
 
     var body: some View {
-        Group {
+        VStack(spacing: 0) {
+            HStack(spacing: Spacing.s) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(.secondary)
+                    .font(.caption)
+                TextField("Search prompts", text: $searchText)
+                    .textFieldStyle(.plain)
+                    .font(.subheadline)
+                if !searchText.isEmpty {
+                    Button {
+                        searchText = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(.secondary)
+                            .font(.caption)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, Spacing.s)
+            .padding(.vertical, 6)
+            .background(Color.white.opacity(0.06), in: .rect(cornerRadius: Radius.small))
+            .padding(Spacing.s)
+
+            Divider()
+
             if content.prompts.isEmpty {
                 EmptyStateView(
                     title: "No Prompts Yet",
@@ -33,11 +58,11 @@ struct PromptListPane: View {
                     action: onNewPrompt)
             } else if layout.isEmpty {
                 ContentUnavailableView.search(text: searchText)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 listContent
             }
         }
-        .searchable(text: $searchText, placement: .toolbar, prompt: "Search prompts")
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Picker("View Mode", selection: $window.promptViewMode) {

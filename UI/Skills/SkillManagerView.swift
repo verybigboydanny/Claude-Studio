@@ -55,9 +55,12 @@ struct SkillManagerView: View {
     }
 
     private var loadedView: some View {
-        HSplitView {
+        HStack(spacing: 0) {
             listPane
-                .frame(minWidth: 200, idealWidth: 230, maxWidth: 320, maxHeight: .infinity)
+                .frame(width: 230)
+                .frame(maxHeight: .infinity)
+
+            Divider()
 
             if let selectedID = selectedSkillID,
                let skill = skillsModel.skill(for: selectedID) {
@@ -65,11 +68,11 @@ struct SkillManagerView: View {
                     skill: skill,
                     skillsModel: skillsModel,
                     profilesModel: profilesModel)
-                .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .transition(.opacity)
             } else {
                 ContentUnavailableView("Select a Skill", systemImage: "sparkles")
-                    .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .transition(.opacity)
             }
         }

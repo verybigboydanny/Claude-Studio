@@ -60,7 +60,7 @@ struct PromptWorkspaceView: View {
                 .padding(Spacing.s)
             }
 
-            HSplitView {
+            HStack(spacing: 0) {
                 PromptListPane(
                     scope: scope,
                     content: content,
@@ -75,7 +75,10 @@ struct PromptWorkspaceView: View {
                         skillInitialSelection = window.selectedPromptID.map { [$0] } ?? []
                         showExportSkillSheet = true
                     })
-                .frame(minWidth: 200, idealWidth: 230, maxWidth: 320, maxHeight: .infinity)
+                .frame(width: 230)
+                .frame(maxHeight: .infinity)
+
+                Divider()
 
                 if let selectedID = window.selectedPromptID,
                    let selected = content.prompts.first(where: { $0.id == selectedID }) {
@@ -88,10 +91,10 @@ struct PromptWorkspaceView: View {
                             skillInitialSelection = [prompt.id]
                             showExportSkillSheet = true
                         })
-                    .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     ContentUnavailableView("Select a Prompt", systemImage: "text.page")
-                        .frame(minWidth: 280, maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

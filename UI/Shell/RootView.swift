@@ -52,6 +52,7 @@ struct RootView: View {
                 .animation(Motion.resolved(Motion.toast, reduceMotion: reduceMotion), value: prompts.undoOffer != nil)
         }
         .preferredColorScheme(.dark)
+        .navigationSplitViewStyle(.balanced)
         .tint(Color(red: 0.43, green: 0.33, blue: 0.96))
         .environment(profiles)
         .environment(prompts)

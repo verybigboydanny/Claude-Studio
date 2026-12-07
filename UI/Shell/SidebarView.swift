@@ -16,27 +16,14 @@ struct SidebarView: View {
     var body: some View {
         List(selection: $window.route) {
             Section("Library") {
-                HStack(spacing: Spacing.s) {
-                    Image(systemName: "square.grid.2x2")
-                        .foregroundStyle(Color.studioBlurple)
-                        .frame(width: 16)
-                    Text("Profiles Gallery")
-                }
-                .tag(SidebarRoute.gallery)
+                SidebarLibraryRow(title: "Profiles Gallery", systemImage: "square.grid.2x2")
+                    .tag(SidebarRoute.gallery)
 
-                HStack(spacing: Spacing.s) {
-                    Image(systemName: "sparkles")
-                        .foregroundStyle(Color.studioBlurple)
-                        .frame(width: 16)
-                    Text("Skills")
-                    Spacer()
-                    if case .loaded(let list) = skills.state {
-                        Text(list.count, format: .number)
-                            .font(.caption.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .tag(SidebarRoute.skills)
+                SidebarLibraryRow(
+                    title: "Skills",
+                    systemImage: "sparkles",
+                    badgeCount: skills.state.value?.count)
+                    .tag(SidebarRoute.skills)
             }
 
             Section {
@@ -72,20 +59,11 @@ struct SidebarView: View {
             }
 
             Section {
-                HStack(spacing: Spacing.s) {
-                    Image(systemName: "trash")
-                        .foregroundStyle(Color.studioBlurple)
-                        .frame(width: 16)
-                    Text("Recently Deleted")
-                    Spacer()
-                    let trashCount = prompts.trashedPrompts.count
-                    if trashCount > 0 {
-                        Text(trashCount, format: .number)
-                            .font(.caption.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .tag(SidebarRoute.recentlyDeleted)
+                SidebarLibraryRow(
+                    title: "Recently Deleted",
+                    systemImage: "trash",
+                    badgeCount: prompts.trashedPrompts.isEmpty ? nil : prompts.trashedPrompts.count)
+                    .tag(SidebarRoute.recentlyDeleted)
             }
         }
         .listStyle(.sidebar)
@@ -101,5 +79,40 @@ struct SidebarView: View {
                 window.route = .profile(imported.id)
             }
         }
+    }
+}
+
+private struct SidebarLibraryRow: View {
+    let title: String
+    let systemImage: String
+    var badgeCount: Int? = nil
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isHovering = false
+
+    var body: some View {
+        HStack(spacing: Spacing.s) {
+            Image(systemName: systemImage)
+                .foregroundStyle(Color.studioBlurple)
+                .frame(width: 16)
+                .scaleEffect(isHovering ? 1.15 : 1.0)
+            Text(title)
+            Spacer()
+            if let badgeCount {
+                Text(badgeCount, format: .number)
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .contentTransition(.numericText())
+            }
+        }
+        .padding(.vertical, 2)
+        .padding(.horizontal, 4)
+        .background(
+            RoundedRectangle(cornerRadius: Radius.small)
+                .fill(Color.white.opacity(isHovering ? 0.06 : 0))
+        )
+        .offset(x: isHovering ? 2 : 0)
+        .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isHovering)
+        .onHover { hovering in isHovering = hovering }
     }
 }

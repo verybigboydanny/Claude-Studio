@@ -1,0 +1,17 @@
+# macOS & Xcode
+.DS_Store
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+
+# Distribution
+*.dmg
+*.zip
+
+# Internal workspace metadata & agent coordination
+.hive/
+Docs/
+Scripts/agent-probe.sh

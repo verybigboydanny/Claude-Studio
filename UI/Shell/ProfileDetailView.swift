@@ -19,17 +19,20 @@ struct ProfileDetailView: View {
             switch window.profileTab {
             case .overview:
                 overviewForm
+                    .transition(.opacity.combined(with: .offset(y: 6)))
             case .prompts:
                 PromptWorkspaceView(
                     scope: .profile(profile.id),
                     promptsModel: prompts,
                     profilesModel: profiles,
                     window: window)
+                    .transition(.opacity.combined(with: .offset(y: 6)))
             case .skills:
                 ProfileSkillsView(
                     profile: profile,
                     skillsModel: skills,
                     profilesModel: profiles)
+                    .transition(.opacity.combined(with: .offset(y: 6)))
             }
         }
         .navigationTitle(profile.displayName)

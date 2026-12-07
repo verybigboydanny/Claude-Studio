@@ -107,7 +107,7 @@ private struct SidebarLibraryRow: View {
         .padding(.horizontal, 4)
         .background(
             RoundedRectangle(cornerRadius: Radius.small)
-                .fill(Color.white.opacity(isHovering ? 0.06 : 0))
+                .fill(Color.studioBlurple.opacity(isHovering ? 0.16 : 0))
         )
         .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isHovering)
         .onHover { hovering in isHovering = hovering }

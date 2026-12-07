@@ -83,6 +83,7 @@ private struct SparklineGraph: View {
                 }
             }
             .frame(height: height)
+            .animation(.easeInOut(duration: 0.35), value: values)
         }
     }
 

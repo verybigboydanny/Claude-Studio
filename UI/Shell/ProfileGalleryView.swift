@@ -199,6 +199,8 @@ private struct ProfileGalleryCard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showIconPopover = false
     @State private var isHovering = false
+    @State private var appeared = false
+    @State private var pulse = false
 
     private var isRunning: Bool { profile.details.isRunning == true }
 
@@ -255,10 +257,19 @@ private struct ProfileGalleryCard: View {
 
                 Spacer(minLength: 4)
 
-                Circle()
-                    .fill(isRunning ? Color.green : Color.white.opacity(0.18))
-                    .frame(width: 8, height: 8)
-                    .help(isRunning ? "Running" : "Stopped")
+                ZStack {
+                    if isRunning {
+                        Circle()
+                            .fill(Color.green.opacity(0.35))
+                            .frame(width: 14, height: 14)
+                            .scaleEffect(pulse ? 1.35 : 0.85)
+                            .opacity(pulse ? 0.15 : 0.75)
+                    }
+                    Circle()
+                        .fill(isRunning ? Color.green : Color.white.opacity(0.18))
+                        .frame(width: 8, height: 8)
+                }
+                .help(isRunning ? "Running" : "Stopped")
             }
 
             Divider()
@@ -313,14 +324,42 @@ private struct ProfileGalleryCard: View {
         }
         .padding(Spacing.m)
         .floatingSurface(enabled: useLiquidGlass)
+        .brightness(isHovering ? 0.035 : 0)
         .overlay(
             RoundedRectangle(cornerRadius: Radius.medium)
-                .strokeBorder(isSelected ? Color.studioBlurple : (isHovering ? Color.white.opacity(0.22) : Color.clear), lineWidth: 1.5)
+                .strokeBorder(isSelected ? Color.studioBlurple : (isHovering ? Color.studioBlurple.opacity(0.55) : Color.clear), lineWidth: 1.5)
         )
+        .shadow(color: isHovering ? Color.studioBlurple.opacity(0.28) : .clear, radius: isHovering ? 12 : 0, y: isHovering ? 4 : 0)
+        .opacity(appeared ? 1 : 0)
+        .offset(y: appeared ? 0 : 10)
         .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isHovering)
         .animation(Motion.resolved(Motion.quick, reduceMotion: reduceMotion), value: isSelected)
         .onHover { hovering in
             isHovering = hovering
+        }
+        .onAppear {
+            if reduceMotion {
+                appeared = true
+            } else {
+                withAnimation(.spring(response: 0.34, dampingFraction: 0.85)) {
+                    appeared = true
+                }
+                if isRunning {
+                    withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) {
+                        pulse = true
+                    }
+                }
+            }
+        }
+        .onChange(of: isRunning) { _, running in
+            guard !reduceMotion else { return }
+            if running {
+                withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) {
+                    pulse = true
+                }
+            } else {
+                pulse = false
+            }
         }
     }
 }
